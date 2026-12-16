@@ -97,7 +97,7 @@ jobs:
           path: test-results/
           retention-days: 7
 
-            success:
+  success:
     name: QA Success Pipeline
     needs: test
     if: ${{ needs.test.result == 'success' }}
@@ -109,7 +109,7 @@ jobs:
   failed:
     name: QA Failed Pipeline
     needs: test
-    if: ${{ needs.test.result == 'failure' }}
+    if: ${{ !cancelled() && needs.test.result == 'failure' }}
     runs-on: ubuntu-latest
     steps:
       - name: Show failure message
