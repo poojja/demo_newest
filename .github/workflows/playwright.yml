@@ -97,6 +97,24 @@ jobs:
           path: test-results/
           retention-days: 7
 
+            success:
+    name: QA Success Pipeline
+    needs: test
+    if: ${{ needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show success message
+        run: echo "All Playwright tests passed!"
+
+  failed:
+    name: QA Failed Pipeline
+    needs: test
+    if: ${{ needs.test.result == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show failure message
+        run: echo "Playwright tests failed. Check the report!"
+
   # ---------- Stage 2: merge shard results into one set of reports ----------
   report:
     name: Merge reports
